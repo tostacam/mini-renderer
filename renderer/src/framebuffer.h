@@ -12,14 +12,14 @@ class FrameBuffer {
 public:
   // default frame dimensions
   FrameBuffer() 
-    : height(DEFAULT_HEIGHT), 
-      width(DEFAULT_WIDTH),
+    : height_(DEFAULT_HEIGHT), 
+      width_(DEFAULT_WIDTH),
       framebuffer(DEFAULT_HEIGHT * DEFAULT_WIDTH) {};
 
   // custom frame dimensions
   FrameBuffer(int w, int h) 
-    : height(h), 
-      width(w),
+    : height_(h), 
+      width_(w),
       framebuffer(h * w) {};
 
   ~FrameBuffer() = default;
@@ -31,24 +31,32 @@ public:
 
   // set individual pixel
   bool set_pixel(int x, int y, Color c) {
-    if (0 > x || x >= width || 0 > y || y >= height) {
+    if (0 > x || x >= width_ || 0 > y || y >= height_) {
       return false;
     }
-    framebuffer[y * width + x] = c;
+    framebuffer[y * width_ + x] = c;
     return true;
   }
 
+  int width() const {
+    return width_;
+  }
+
+  int height() const {
+    return height_;
+  }
+
   // get individual pixel
-  const Color& get_pixel(int x, int y) {
-    if (0 > x || x >= width || 0 > y || y >= height) {
+  const Color& get_pixel(int x, int y) const {
+    if (0 > x || x >= width_ || 0 > y || y >= height_) {
       throw std::out_of_range("Pixel out of bounds!");
     }
-    return framebuffer[y * width + x];
+    return framebuffer[y * width_ + x];
   }
 
 private:
-  int height;
-  int width;
+  int height_;
+  int width_;
   std::vector<Color> framebuffer;
 };
 

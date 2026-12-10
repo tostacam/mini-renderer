@@ -5,18 +5,23 @@
 
 struct Color {
   Color()
-    : r(0),
-      g(0),
-      b(0) {};
+    : r_(0),
+      g_(0),
+      b_(0) {};
 
   Color(uint8_t r, uint8_t g, uint8_t b)
-    : r(r),
-      g(g),
-      b(b) {};
+    : r_(r),
+      g_(g),
+      b_(b) {};
+
+  uint8_t r() const { return r_; }
+  uint8_t g() const { return g_; }
+  uint8_t b() const { return b_; }
 
   ~Color() = default;
 
-  uint8_t r, g, b;
+private:
+  uint8_t r_, g_, b_;
 };
 
 #endif
