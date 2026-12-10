@@ -14,19 +14,19 @@ public:
   FrameBuffer() 
     : height_(DEFAULT_HEIGHT), 
       width_(DEFAULT_WIDTH),
-      framebuffer(DEFAULT_HEIGHT * DEFAULT_WIDTH) {};
+      framebuffer_(DEFAULT_HEIGHT * DEFAULT_WIDTH) {};
 
   // custom frame dimensions
   FrameBuffer(int w, int h) 
     : height_(h), 
       width_(w),
-      framebuffer(h * w) {};
+      framebuffer_(h * w) {};
 
   ~FrameBuffer() = default;
 
   // clear entire framebuffer
   void clear(Color c = Color{0, 0, 0}) {
-    std::fill(framebuffer.begin(), framebuffer.end(), c);
+    std::fill(framebuffer_.begin(), framebuffer_.end(), c);
   }
 
   // set individual pixel
@@ -34,7 +34,7 @@ public:
     if (0 > x || x >= width_ || 0 > y || y >= height_) {
       return false;
     }
-    framebuffer[y * width_ + x] = c;
+    framebuffer_[y * width_ + x] = c;
     return true;
   }
 
@@ -51,13 +51,13 @@ public:
     if (0 > x || x >= width_ || 0 > y || y >= height_) {
       throw std::out_of_range("Pixel out of bounds!");
     }
-    return framebuffer[y * width_ + x];
+    return framebuffer_[y * width_ + x];
   }
 
 private:
   int height_;
   int width_;
-  std::vector<Color> framebuffer;
+  std::vector<Color> framebuffer_;
 };
 
 #endif
