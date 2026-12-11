@@ -2,6 +2,9 @@
 #define RASTERIZER_H
 
 #include <cstdint>
+
+#include <iostream>
+
 #include "color.h"
 #include "framebuffer.h"
 
@@ -49,23 +52,22 @@ public:
   Rasterizer(FrameBuffer& framebuffer) : framebuffer_(framebuffer) {}
 
   void draw_triangle(Vertex a, Vertex b, Vertex c) {
-    BoundingBox bbox; 
-    
     // bounding box dimensions
+    BoundingBox bbox; 
     bbox = calculate_bounding_box(a, b, c);
     bbox = clip_bounding_box(bbox);
 
     // calculating edge functions
     EdgeValues init_edge_values, move_edge_values;
     EdgeSteps edge_steps = calculate_edge_steps(a, b, c);
-    init_edge_values = edge_function(a, b, c, Point{bbox.min_x, bbox.max_y});
+    init_edge_values = edge_function(a, b, c, Point{bbox.min_x, bbox.min_y});
     move_edge_values = init_edge_values;
     
     // calculating barycentric weights
     BarycentricCoords bcoords = calculate_barycentric_coords(init_edge_values);
 
     for (int i = bbox.min_x; i < bbox.max_x; ++i) {
-      for (int j = bbox.max_y; j > bbox.min_y; --j) {
+      for (int j = bbox.min_y; j < bbox.max_y; ++j) {
         if (is_inside_triangle(bcoords)) {
           framebuffer_.set_pixel(i, j, Color{interpolate_color(bcoords, a, b, c)});
         }
@@ -111,13 +113,13 @@ public:
     EdgeValues ev;
 
     ev.ab = (b.position.x - a.position.x) * (p.y - a.position.y)
-      - (b.position.y - a.position.y) * (p.x - a.position.y);
+      - (b.position.y - a.position.y) * (p.x - a.position.x);
     ev.bc = (c.position.x - b.position.x) * (p.y - b.position.y)
-      - (b.position.y - a.position.y) * (p.x - b.position.y);
-    ev.ca = (b.position.x - a.position.x) * (p.y - a.position.y)
-      - (b.position.y - a.position.y) * (p.x - a.position.y);
+      - (c.position.y - b.position.y) * (p.x - b.position.x);
+    ev.ca = (a.position.x - c.position.x) * (p.y - c.position.y)
+      - (a.position.y - c.position.y) * (p.x - c.position.x);
     ev.abc = (b.position.x - a.position.x) * (c.position.y - a.position.y)
-      - (b.position.y - a.position.y) * (c.position.x - a.position.y);
+      - (b.position.y - a.position.y) * (c.position.x - a.position.x);
 
     return ev;
   }
