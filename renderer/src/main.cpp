@@ -1,6 +1,8 @@
 #include <iostream>
 #include "color.h"
 #include "framebuffer.h"
+#include "point.h"
+#include "vertex.h"
 #include "ppm_writer.h"
 
 int main() {
@@ -11,8 +13,11 @@ int main() {
 
   framebuffer.clear(black);
 
-  framebuffer.set_pixel(0, 0, red);
-  framebuffer.set_pixel(799, 599, red);
+  for (int i = 0; i < 200; ++i) {
+    for (int j = 0; j < 150; ++j) {
+      framebuffer.set_pixel(i, j, red);
+    }
+  }
 
   if (!PPMWriter::write(framebuffer, "output/test.ppm")) {
     return 1;
