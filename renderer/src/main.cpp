@@ -1,9 +1,8 @@
 #include <iostream>
 #include "color.h"
 #include "framebuffer.h"
-#include "point.h"
-#include "vertex.h"
 #include "ppm_writer.h"
+#include "rasterizer.h"
 
 int main() {
   FrameBuffer framebuffer(800, 600);

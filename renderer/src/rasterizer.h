@@ -29,6 +29,15 @@ struct EdgeValues {
   int64_t abc;
 };
 
+struct EdgeSteps {
+  int64_t x_ab; 
+  int64_t x_bc; 
+  int64_t x_ca; 
+  int64_t y_ab; 
+  int64_t y_bc; 
+  int64_t y_ca; 
+};
+
 struct BarycentricCoords {
   float alpha;
   float beta;
@@ -42,16 +51,49 @@ public:
   void draw_triangle(Vertex a, Vertex b, Vertex c) {
     BoundingBox bbox; 
     
+    // bounding box dimensions
     bbox = calculate_bounding_box(a, b, c);
     bbox = clip_bounding_box(bbox);
+
+    // calculating edge functions
+    EdgeValues init_edge_values, move_edge_values;
+    EdgeSteps edge_steps = calculate_edge_steps(a, b, c);
+    init_edge_values = edge_function(a, b, c, Point{bbox.min_x, bbox.max_y});
+    move_edge_values = init_edge_values;
+    
+    // calculating barycentric weights
+    BarycentricCoords bcoords = calculate_barycentric_coords(init_edge_values);
+
+    for (int i = bbox.min_x; i < bbox.max_x; ++i) {
+      for (int j = bbox.max_y; j > bbox.min_y; --j) {
+        if (is_inside_triangle(bcoords)) {
+          framebuffer_.set_pixel(i, j, Color{interpolate_color(bcoords, a, b, c)});
+        }
+      
+        // traversing x  
+        move_edge_values.ab += edge_steps.x_ab;
+        move_edge_values.bc += edge_steps.x_bc;
+        move_edge_values.ca += edge_steps.x_ca;
+        bcoords = calculate_barycentric_coords(move_edge_values);
+      }
+
+      // traversing y, back to x = 0
+      init_edge_values.ab += edge_steps.y_ab;
+      init_edge_values.bc += edge_steps.y_bc;
+      init_edge_values.ca += edge_steps.y_ca;
+      move_edge_values = init_edge_values;
+      bcoords = calculate_barycentric_coords(move_edge_values);
+    }
   }
 
   BoundingBox calculate_bounding_box(Vertex a, Vertex b, Vertex c) {
     BoundingBox bbox;
+
     bbox.min_x = std::min({a.position.x, b.position.x, c.position.x});
     bbox.max_x = std::max({a.position.x, b.position.x, c.position.x});
     bbox.min_y = std::min({a.position.y, b.position.y, c.position.y});
     bbox.max_y = std::max({a.position.y, b.position.y, c.position.y});
+
     return bbox;
   };
 
@@ -60,6 +102,7 @@ public:
     bbox.max_x = std::min(bbox.max_x, framebuffer_.width());
     bbox.min_y = std::max(0, bbox.min_y);
     bbox.max_y = std::min(bbox.max_y, framebuffer_.height());
+
     return bbox;      
   }
 
@@ -79,13 +122,24 @@ public:
     return ev;
   }
 
+  EdgeSteps calculate_edge_steps(Vertex a, Vertex b, Vertex c) {
+    EdgeSteps es;
+
+    es.x_ab = -(b.position.y - a.position.y);
+    es.x_bc = -(c.position.y - b.position.y);
+    es.x_ca = -(a.position.y - c.position.y);
+    es.y_ab = b.position.x - a.position.x;
+    es.y_bc = c.position.x - b.position.x;
+    es.y_ca = a.position.x - c.position.x;
+
+    return es;
+  }
+
   bool is_inside_triangle(BarycentricCoords bcoords) {
     if (bcoords.alpha >= 0 && bcoords.beta >= 0 && bcoords.gamma >= 0) {
-      return true;
-    }
-
-    if (std::abs(bcoords.alpha + bcoords.beta + bcoords.gamma - 1) <= 1e-4) {
-      return true;
+      if (std::abs(bcoords.alpha + bcoords.beta + bcoords.gamma - 1) <= 1e-4) {
+        return true;
+      }
     }
 
     return false;
@@ -115,15 +169,3 @@ private:
 };
 
 #endif
-
-/*
-      bcoords.alpha * static_cast<float>(a.color.r()) 
-        + bcoords.beta * static_cast<float>(b.color.r()) 
-        + bcoords.gamma * static_cast<float>(c.color.r()),
-      bcoords.alpha * static_cast<float>(a.color.g()) 
-        + bcoords.beta * static_cast<float>(b.color.g()) 
-        + bcoords.gamma * static_cast<float>(c.color.g()),
-      bcoords.alpha * static_cast<float>(a.color.b()) 
-        + bcoords.beta * static_cast<float>(b.color.b()) 
-        + bcoords.gamma * static_cast<float>(c.color.b()),
-        */
