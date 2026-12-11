@@ -2,6 +2,8 @@
 #define RASTERIZER_H
 
 #include <cstdint>
+#include <algorithm>
+#include <cmath>
 #include "color.h"
 #include "framebuffer.h"
 
@@ -59,6 +61,9 @@ public:
     EdgeSteps edge_steps = calculate_edge_steps(a, b, c);
     init_edge_values = edge_function(a, b, c, Point{bbox.min_x, bbox.min_y});
     move_edge_values = init_edge_values;
+    if (init_edge_values.abc == 0) {
+      return;
+    }
     
     // calculating barycentric weights
     BarycentricCoords bcoords = calculate_barycentric_coords(init_edge_values);
@@ -85,6 +90,7 @@ public:
     }
   }
 
+private:
   BoundingBox calculate_bounding_box(Vertex a, Vertex b, Vertex c) {
     BoundingBox bbox;
 
@@ -136,9 +142,7 @@ public:
 
   bool is_inside_triangle(BarycentricCoords bcoords) {
     if (bcoords.alpha >= 0 && bcoords.beta >= 0 && bcoords.gamma >= 0) {
-      if (std::abs(bcoords.alpha + bcoords.beta + bcoords.gamma - 1) <= 1e-4) {
-        return true;
-      }
+      return true;
     }
 
     return false;
