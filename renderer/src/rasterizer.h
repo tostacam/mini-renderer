@@ -2,9 +2,6 @@
 #define RASTERIZER_H
 
 #include <cstdint>
-
-#include <iostream>
-
 #include "color.h"
 #include "framebuffer.h"
 
@@ -66,8 +63,8 @@ public:
     // calculating barycentric weights
     BarycentricCoords bcoords = calculate_barycentric_coords(init_edge_values);
 
-    for (int i = bbox.min_x; i < bbox.max_x; ++i) {
-      for (int j = bbox.min_y; j < bbox.max_y; ++j) {
+    for (int i = bbox.min_y; i <= bbox.max_y; ++i) {
+      for (int j = bbox.min_x; j <= bbox.max_x; ++j) {
         if (is_inside_triangle(bcoords)) {
           framebuffer_.set_pixel(i, j, Color{interpolate_color(bcoords, a, b, c)});
         }
@@ -150,9 +147,9 @@ public:
   BarycentricCoords calculate_barycentric_coords(EdgeValues ev) {
     BarycentricCoords bcoords;
 
-    bcoords.alpha = ev.bc / ev.abc;
-    bcoords.beta  = ev.ca / ev.abc;
-    bcoords.gamma = ev.ab / ev.abc;
+    bcoords.alpha = static_cast<float>(ev.bc) / ev.abc;
+    bcoords.beta  = static_cast<float>(ev.ca) / ev.abc;
+    bcoords.gamma = static_cast<float>(ev.ab) / ev.abc;
 
     return bcoords;
   };
