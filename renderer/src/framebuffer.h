@@ -30,7 +30,7 @@ public:
   }
 
   // set individual pixel
-  bool set_pixel(int y, int x, Color c) {
+  bool set_pixel(int x, int y, Color c) {
     if (0 > x || x >= width_ || 0 > y || y >= height_) {
       return false;
     }

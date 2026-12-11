@@ -66,7 +66,7 @@ public:
     for (int i = bbox.min_y; i <= bbox.max_y; ++i) {
       for (int j = bbox.min_x; j <= bbox.max_x; ++j) {
         if (is_inside_triangle(bcoords)) {
-          framebuffer_.set_pixel(i, j, Color{interpolate_color(bcoords, a, b, c)});
+          framebuffer_.set_pixel(j, i, Color{interpolate_color(bcoords, a, b, c)});
         }
       
         // traversing x  
