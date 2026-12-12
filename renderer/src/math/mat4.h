@@ -3,6 +3,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include "vec.h"
 
 struct Mat4 {
 public:
@@ -16,6 +17,22 @@ public:
     return m_[row * 4 + col];
   };
 
+  Mat4 operator*(const Mat4& other) const {
+    Mat4 mat{};
+
+    for (int i = 0; i < 4; ++i) {
+      for (int j = 0; j < 4; ++j) {
+        mat(i, j) = 
+          m_[i * 4 + 0] * other(0, j) +
+          m_[i * 4 + 1] * other(1, j) +
+          m_[i * 4 + 2] * other(2, j) +
+          m_[i * 4 + 3] * other(3, j);
+      }
+    }
+
+    return mat;
+  };
+  
   static Mat4 identity() {
     Mat4 mat;
 
@@ -23,6 +40,68 @@ public:
     mat(1, 1) = 1;
     mat(2, 2) = 1;
     mat(3, 3) = 1;
+
+    return mat;
+  }
+
+  static Mat4 translation(float x, float y, float z) {
+    Mat4 mat = identity();
+
+    mat(0, 3) = x;
+    mat(1, 3) = y;
+    mat(2, 3) = z;
+
+    return mat;
+  }
+
+  static Mat4 scaling(float x, float y, float z) {
+    Mat4 mat = identity();
+
+    mat(0, 0) = x;
+    mat(1, 1) = y;
+    mat(2, 2) = z;
+
+    return mat;
+  }
+
+  static Mat4 rotation_x(float radians) {
+    Mat4 mat = identity();
+
+    float c = std::cos(radians);
+    float s = std::sin(radians);
+
+    mat(1, 1) = c;
+    mat(1, 2) = -s;
+    mat(2, 1) = s;
+    mat(2, 2) = c;
+
+    return mat;
+  }
+
+  static Mat4 rotation_y(float radians) {
+    Mat4 mat = identity();
+
+    float c = std::cos(radians);
+    float s = std::sin(radians);
+
+    mat(0, 0) = c;
+    mat(0, 2) = s;
+    mat(2, 0) = -s;
+    mat(2, 2) = c;
+
+    return mat;
+  }
+
+  static Mat4 rotation_z(float radians) {
+    Mat4 mat = identity();
+
+    float c = std::cos(radians);
+    float s = std::sin(radians);
+
+    mat(0, 0) = c;
+    mat(0, 1) = -s;
+    mat(1, 0) = s;
+    mat(1, 1) = c;
 
     return mat;
   }
