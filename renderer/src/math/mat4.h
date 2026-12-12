@@ -3,7 +3,8 @@
 
 #include <algorithm>
 #include <cmath>
-#include "vec.h"
+#include "vec3.h"
+#include "vec4.h"
 
 struct Mat4 {
 public:
@@ -66,7 +67,6 @@ public:
 
   static Mat4 rotation_x(float radians) {
     Mat4 mat = identity();
-
     float c = std::cos(radians);
     float s = std::sin(radians);
 
@@ -104,6 +104,19 @@ public:
     mat(1, 1) = c;
 
     return mat;
+  }
+
+  Vec4 operator*(const Vec4& vec4) const {
+    Vec4 res{0, 0, 0, 0};
+
+    for (int i = 0; i < 4; ++i) {
+      res.x += (*this)(0, i) * vec4.x;
+      res.y += (*this)(0, i) * vec4.y;
+      res.z += (*this)(0, i) * vec4.z;
+      res.w += (*this)(0, i) * vec4.w;
+    }
+
+    return res;
   }
 
 private:
