@@ -1,0 +1,29 @@
+#ifndef CAMERA_H
+#define CAMERA_H
+
+struct Camera {
+  Vec3 position;
+  Vec3 target;
+  Vec3 world_up;
+
+  Mat4 view_matrix() const {
+
+    // camera: forward
+    Vec3 cam_forward = (target - position).normalized();
+
+    // camera: right
+    Vec3 cam_right = cam_forward.cross(world_up).normalized();
+
+    // camera: up
+    Vec3 cam_up = cam_right.cross(cam_forward);
+
+    Vec4 row0{cam_right, -cam_right.dot(position)};
+    Vec4 row1{cam_up, -cam_up.dot(position)};
+    Vec4 row2{Vec3{0, 0, 0} - cam_forward, cam_forward.dot(position)};
+    Vec4 row3{0, 0, 0, 1};
+
+    return {row0, row1, row2, row3};
+  }
+};
+
+#endif
