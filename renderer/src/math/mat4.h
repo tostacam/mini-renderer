@@ -10,6 +10,18 @@ struct Mat4 {
 public:
   Mat4() : m_{} {};
 
+  Mat4(
+    const Vec4& row0,
+    const Vec4& row1,
+    const Vec4& row2,
+    const Vec4& row3
+  ) {
+      m_[0] = row0.x; m_[1] = row0.y; m_[2] = row0.z; m_[3] = row0.w;
+      m_[4] = row1.x; m_[5] = row1.y; m_[6] = row1.z; m_[7] = row1.w;
+      m_[8] = row2.x; m_[9] = row2.y; m_[10] = row2.z; m_[11] = row2.w;
+      m_[12] = row3.x; m_[13] = row3.y; m_[14] = row3.z; m_[15] = row3.w;
+    };
+
   float& operator()(int row, int col) {
     return m_[row * 4 + col];
   };

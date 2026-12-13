@@ -3,12 +3,16 @@
 
 #include <algorithm>
 #include <cmath>
+#include "vec3.h"
 
 struct Vec4 {
   float x, y, z, w;
   
   Vec4(float x = 0, float y = 0, float z = 0, float w = 0) 
     : x(x), y(y), z(z), w(w) {}
+
+  Vec4(const Vec3& vec, float w)
+    : x(vec.x), y(vec.y), z(vec.z), w(w) {}
 
   // arithmetic
   Vec4 operator+(const Vec4& other) const;
