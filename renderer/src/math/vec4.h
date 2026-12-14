@@ -1,6 +1,7 @@
 #ifndef VEC4_H
 #define VEC4_H
 
+#include <iostream>
 #include <algorithm>
 #include <cmath>
 #include "vec3.h"
@@ -26,6 +27,15 @@ struct Vec4 {
   // magnitude
   float lengt() const;
   Vec4 normalized() const;
+
+  // print
+  void print() {
+    std::cout << "vec4{" 
+      << x << ", "
+      << y << ", "
+      << z << ", "
+      << w << "}\n";
+  }
 };
 
 #endif

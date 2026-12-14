@@ -1,6 +1,7 @@
 #ifndef MAT4_H
 #define MAT4_H
 
+#include <iostream>
 #include <algorithm>
 #include <cmath>
 #include "vec3.h"
@@ -121,14 +122,25 @@ public:
   Vec4 operator*(const Vec4& vec4) const {
     Vec4 res{0, 0, 0, 0};
 
-    for (int i = 0; i < 4; ++i) {
-      res.x += (*this)(0, i) * vec4.x;
-      res.y += (*this)(0, i) * vec4.y;
-      res.z += (*this)(0, i) * vec4.z;
-      res.w += (*this)(0, i) * vec4.w;
-    }
+    res.x = (*this)(0, 0) * vec4.x + (*this)(0, 1) * vec4.y 
+      + (*this)(0, 2) * vec4.z + (*this)(0, 3) * vec4.w;
+    res.y = (*this)(1, 0) * vec4.x + (*this)(1, 1) * vec4.y 
+      + (*this)(1, 2) * vec4.z + (*this)(1, 3) * vec4.w;
+    res.z = (*this)(2, 0) * vec4.x + (*this)(2, 1) * vec4.y 
+      + (*this)(2, 2) * vec4.z + (*this)(2, 3) * vec4.w;
+    res.w = (*this)(3, 0) * vec4.x + (*this)(3, 1) * vec4.y 
+      + (*this)(3, 2) * vec4.z + (*this)(3, 3) * vec4.w;
 
     return res;
+  }
+
+  void print() const {
+    std::cout << "Mat4 = {\n"
+      << "{" << m_[0] << ", " << m_[1] << ", " << m_[2] << ", " << m_[3] << "},\n"
+      << "{" << m_[4] << ", " << m_[5] << ", " << m_[6] << ", " << m_[7] << "},\n"
+      << "{" << m_[8] << ", " << m_[9] << ", " << m_[10] << ", " << m_[11] << "},\n"
+      << "{" << m_[12] << ", " << m_[13] << ", " << m_[14] << ", " << m_[15] << "}\n"
+      <<"}\n";
   }
 
 private:
