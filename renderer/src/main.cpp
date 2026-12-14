@@ -10,6 +10,7 @@
 
 #include "math/camera.h"
 #include "math/projection.h"
+#include "viewport.h"
 
 int main() {
   // FrameBuffer, Rasterizer
@@ -69,6 +70,44 @@ int main() {
   p_projection.print();
   p_clip.print();
   p_ndc.print();
+
+  ScreenPoint sc_p;
+  std::cout << "\nndc test:\n";
+
+  p_ndc = Vec4{-1, 1, 0, 1};
+  sc_p = ndc_to_screen(p_ndc, 800, 600);
+  std::cout << "ndc: ";
+  p_ndc.print();
+  std::cout << "sc: {" << sc_p.x << ", " << sc_p.y << ", " << sc_p.z << "}\n";
+
+  p_ndc = Vec4{1, 1, 0, 1};
+  sc_p = ndc_to_screen(p_ndc, 800, 600);
+  std::cout << "ndc: ";
+  p_ndc.print();
+  std::cout << "sc: {" << sc_p.x << ", " << sc_p.y << ", " << sc_p.z << "}\n";
+
+  p_ndc = Vec4{-1, -1, 0, 1};
+  sc_p = ndc_to_screen(p_ndc, 800, 600);
+  std::cout << "ndc: ";
+  p_ndc.print();
+  std::cout << "sc: {" << sc_p.x << ", " << sc_p.y << ", " << sc_p.z << "}\n";
+
+  p_ndc = Vec4{1, -1, 0, 1};
+  sc_p = ndc_to_screen(p_ndc, 800, 600);
+  std::cout << "ndc: ";
+  p_ndc.print();
+  std::cout << "sc: {" << sc_p.x << ", " << sc_p.y << ", " << sc_p.z << "}\n";
+
+  p_ndc = Vec4{0, 0, 0.5, 1};
+  sc_p = ndc_to_screen(p_ndc, 800, 600);
+  std::cout << "ndc: ";
+  p_ndc.print();
+  std::cout << "sc: {" << sc_p.x << ", " << sc_p.y << ", " << sc_p.z << "}\n";
+
+
+
+
+
 
   return 0;
 }
