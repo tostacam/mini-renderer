@@ -12,7 +12,7 @@ struct Camera {
     Vec3 cam_forward = forward.normalized();
 
     // camera: right
-    Vec3 cam_right = world_up.cross(cam_forward).normalized();
+    Vec3 cam_right = cam_forward.cross(world_up).normalized();
 
     // camera: up
     Vec3 cam_up = cam_right.cross(cam_forward);

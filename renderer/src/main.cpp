@@ -4,6 +4,13 @@
 #include "rasterizer.h"
 #include "ppm_writer.h"
 
+#include "math/vec3.h"
+#include "math/vec4.h"
+#include "math/mat4.h"
+
+#include "math/camera.h"
+#include "math/projection.h"
+
 int main() {
   // FrameBuffer, Rasterizer
   FrameBuffer framebuffer(800, 600);
@@ -37,6 +44,31 @@ int main() {
     return 1;
   }
 
+  // camera
+  Camera camera{
+    {0, 0, 5},
+    {0, 0, -1},
+    {0, 1, 0}
+  };
+
+  // projection
+  float fov = 90.0f;
+  float aspect = 1.0f;
+  float near = 1.0f;
+  float far = 10;
+  Mat4 p_projection = perspective_projection(fov, aspect, near, far);
+
+  // world point
+  Vec4 p_world{1, 0, 0, 1};
+
+  Vec4 p_camera = (camera.view_matrix() * p_world);
+  Vec4 p_clip = p_projection * p_camera;
+  Vec4 p_ndc = ndc(p_clip);
+
+  p_camera.print();
+  p_projection.print();
+  p_clip.print();
+  p_ndc.print();
+
   return 0;
 }
-
