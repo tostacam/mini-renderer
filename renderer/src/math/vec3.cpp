@@ -61,11 +61,11 @@ float Vec3::length() const {
 }
 
 Vec3 Vec3::normalized() const {
-  float maxv = std::max({std::abs(x), std::abs(y), std::abs(z)});
+  float magnitude = std::sqrt(x*x + y*y + z*z);
 
   return {
-    x / maxv,
-    y / maxv,
-    z / maxv
+    x / magnitude,
+    y / magnitude,
+    z / magnitude
   };
 }

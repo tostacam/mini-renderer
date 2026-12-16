@@ -58,16 +58,12 @@ float Vec4::length() const {
 }
 
 Vec4 Vec4::normalized() const {
-  float maxv = std::max({
-    std::abs(x),
-    std::abs(y),
-    std::abs(z),
-    std::abs(w)});
+  float magnitude = std::sqrt(x*x + y*y + z*z + w*w);
 
   return {
-    x / maxv,
-    y / maxv,
-    y / maxv,    
-    w / maxv
+    x / magnitude,
+    y / magnitude,
+    y / magnitude,    
+    w / magnitude
   };
 }
