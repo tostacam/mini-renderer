@@ -3,7 +3,7 @@
 
 #include <fstream>
 #include <iostream>
-#include "framebuffer.h"
+#include "../rendering/all_rendering.h"
 
 class PPMWriter {
 public:

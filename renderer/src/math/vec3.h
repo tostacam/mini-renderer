@@ -1,6 +1,9 @@
+#pragma once
+
 #ifndef VEC3_H
 #define VEC3_H
 
+#include <iostream>
 #include <algorithm>
 #include <cmath>
 
@@ -24,6 +27,14 @@ struct Vec3 {
   // magnitude
   float length() const;
   Vec3 normalized() const;
+
+  // print
+  void print() {
+    std::cout << "vec3{"
+      << x << ", "
+      << y << ", "
+      << z << "}\n";
+  }
 };
 
 #endif

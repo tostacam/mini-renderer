@@ -4,6 +4,10 @@
 #include <cstdint>
 
 struct Color {
+private:
+  uint8_t r_, g_, b_;
+
+public:
   Color()
     : r_(0),
       g_(0),
@@ -19,9 +23,6 @@ struct Color {
   uint8_t b() const { return b_; }
 
   ~Color() = default;
-
-private:
-  uint8_t r_, g_, b_;
 };
 
 #endif

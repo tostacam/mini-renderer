@@ -1,20 +1,25 @@
 #include <iostream>
-#include "color.h"
-#include "framebuffer.h"
-#include "rasterizer.h"
-#include "ppm_writer.h"
+#include "primitives/color.h"
+#include "rendering/framebuffer.h"
+#include "rendering/rasterizer.h"
+#include "io/ppm_writer.h"
 
 #include "math/vec3.h"
 #include "math/vec4.h"
 #include "math/mat4.h"
 
-#include "math/camera.h"
+#include "scene/camera.h"
 #include "math/projection.h"
-#include "viewport.h"
+
+#include "rendering/graphics_pipeline.h"
 
 int main() {
+  // Screen Size
+  int screen_width = 800;
+  int screen_height = 600;
+
   // FrameBuffer, Rasterizer
-  FrameBuffer framebuffer(800, 600);
+  FrameBuffer framebuffer(screen_width, screen_height);
   Rasterizer rasterizer(framebuffer);
 
   // basic colors
@@ -26,24 +31,12 @@ int main() {
 
   // background
   framebuffer.clear(black);
-
-  // drawing square
-  for (int i = 0; i < 150; ++i) {
-    for (int j = 0; j < 200; ++j) {
-      framebuffer.set_pixel(i, j, magenta);
-    }
-  }
   
-  // drawing triangle
-  Vertex a{{100, 100}, red};
-  Vertex b{{500, 150}, green};
-  Vertex c{{250, 450}, blue};
-  rasterizer.draw_triangle(a, b, c);
-
-  // image output
-  if (!PPMWriter::write(framebuffer, "output/test.ppm")) {
-    return 1;
-  }
+  // triangle
+  Vertex3D a{{-1, 0, 0}, red};
+  Vertex3D b{{0, 1, 0}, green};
+  Vertex3D c{{1, 0, 0}, blue};
+  Triangle3D model_triangle{a, b, c};
 
   // camera
   Camera camera{
@@ -57,7 +50,27 @@ int main() {
   float aspect = 1.0f;
   float near = 1.0f;
   float far = 10;
-  Mat4 p_projection = perspective_projection(fov, aspect, near, far);
+
+  // graphics pipeline
+  GraphicsPipeline graphics_pipeline{
+    camera.view_matrix(),
+    perspective_projection(fov, aspect, near, far),
+    screen_width,
+    screen_height
+  }; 
+
+  // transform
+  TriangleScreen screen_triangle = graphics_pipeline.graphics_pipeline(model_triangle);
+
+  // draw triangle
+  rasterizer.draw_triangle(screen_triangle);
+
+  // image output
+  if (!PPMWriter::write(framebuffer, "test.ppm")) {
+    return 1;
+  }
+
+  /*
 
   // world point
   Vec4 p_world{1, 0, 0, 1};
@@ -104,10 +117,7 @@ int main() {
   p_ndc.print();
   std::cout << "sc: {" << sc_p.x << ", " << sc_p.y << ", " << sc_p.z << "}\n";
 
-
-
-
-
+  */
 
   return 0;
 }

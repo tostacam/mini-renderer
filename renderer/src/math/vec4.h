@@ -1,3 +1,5 @@
+#pragma once
+
 #ifndef VEC4_H
 #define VEC4_H
 
@@ -18,6 +20,7 @@ struct Vec4 {
   // arithmetic
   Vec4 operator+(const Vec4& other) const;
   Vec4 operator-(const Vec4& other) const;
+  Vec4 operator-() const;
   Vec4 operator*(float scalar) const;
   Vec4 operator/(float scalar) const;
 
@@ -25,7 +28,7 @@ struct Vec4 {
   float dot(const Vec4& other) const;
 
   // magnitude
-  float lengt() const;
+  float length() const;
   Vec4 normalized() const;
 
   // print
