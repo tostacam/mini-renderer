@@ -1,26 +1,19 @@
 #include <iostream>
 #include "primitives/color.h"
-#include "rendering/framebuffer.h"
-#include "rendering/rasterizer.h"
-#include "io/ppm_writer.h"
-
-#include "math/vec3.h"
-#include "math/vec4.h"
-#include "math/mat4.h"
-
+#include "math/all_math.h"
 #include "scene/camera.h"
-#include "math/projection.h"
-
-#include "rendering/graphics_pipeline.h"
+#include "rendering/all_rendering.h"
+#include "io/ppm_writer.h"
 
 int main() {
   // Screen Size
   int screen_width = 800;
   int screen_height = 600;
 
-  // FrameBuffer, Rasterizer
+  // FrameBuffer, DepthBuffer, Rasterizer
   FrameBuffer framebuffer(screen_width, screen_height);
-  Rasterizer rasterizer(framebuffer);
+  DepthBuffer depth_buffer(screen_width, screen_height);
+  Rasterizer rasterizer(framebuffer, depth_buffer);
 
   // basic colors
   Color black(0, 0, 0);
@@ -32,22 +25,43 @@ int main() {
   // background
   framebuffer.clear(black);
   
-  // triangle
-  Vertex3D a{{-1, 0, 0}, red};
-  Vertex3D b{{0, 1, 0}, green};
-  Vertex3D c{{1, 0, 0}, blue};
-  Triangle3D model_triangle{a, b, c};
+  // cube
+  Vertex3D cube1{{1, 1, 1}, red};
+  Vertex3D cube2{{-1, 1, 1}, blue};
+  Vertex3D cube3{{-1, 1, -1}, red};
+  Vertex3D cube4{{1, 1, -1}, green};
+  Vertex3D cube5{{1, -1, 1}, red};
+  Vertex3D cube6{{-1, -1, 1}, blue};
+  Vertex3D cube7{{-1, -1, -1}, green};
+  Vertex3D cube8{{1, -1, -1}, red};
+
+  std::vector<Triangle3D> cube;
+  cube.reserve(12);
+  cube.push_back({cube1, cube2, cube3});
+  cube.push_back({cube1, cube3, cube4});
+
+  cube.push_back({cube1, cube5, cube2});
+  cube.push_back({cube2, cube5, cube6});
+  cube.push_back({cube2, cube6, cube3});
+  cube.push_back({cube3, cube6, cube7});
+  cube.push_back({cube3, cube7, cube4});
+  cube.push_back({cube4, cube7, cube8});
+  cube.push_back({cube4, cube8, cube1});
+  cube.push_back({cube1, cube8, cube5});
+
+  cube.push_back({cube5, cube6, cube7});
+  cube.push_back({cube5, cube7, cube8});
 
   // camera
   Camera camera{
-    {0, 0, 5},
-    {0, 0, -1},
+    {0, 5, 5},
+    {0, -0.707, -0.707},
     {0, 1, 0}
   };
 
   // projection
   float fov = 90.0f;
-  float aspect = 1.0f;
+  float aspect = static_cast<float>(screen_width) / screen_height;
   float near = 1.0f;
   float far = 10;
 
@@ -59,65 +73,17 @@ int main() {
     screen_height
   }; 
 
-  // transform
-  TriangleScreen screen_triangle = graphics_pipeline.graphics_pipeline(model_triangle);
-
-  // draw triangle
-  rasterizer.draw_triangle(screen_triangle);
+  // draw triangles
+  TriangleScreen screen_triangle;
+  for (auto model_triangle : cube) {
+    screen_triangle = graphics_pipeline.graphics_pipeline(model_triangle);
+    rasterizer.draw_triangle(screen_triangle);
+  }
 
   // image output
   if (!PPMWriter::write(framebuffer, "test.ppm")) {
     return 1;
-  }
-
-  /*
-
-  // world point
-  Vec4 p_world{1, 0, 0, 1};
-
-  Vec4 p_camera = (camera.view_matrix() * p_world);
-  Vec4 p_clip = p_projection * p_camera;
-  Vec4 p_ndc = ndc(p_clip);
-
-  p_camera.print();
-  p_projection.print();
-  p_clip.print();
-  p_ndc.print();
-
-  ScreenPoint sc_p;
-  std::cout << "\nndc test:\n";
-
-  p_ndc = Vec4{-1, 1, 0, 1};
-  sc_p = ndc_to_screen(p_ndc, 800, 600);
-  std::cout << "ndc: ";
-  p_ndc.print();
-  std::cout << "sc: {" << sc_p.x << ", " << sc_p.y << ", " << sc_p.z << "}\n";
-
-  p_ndc = Vec4{1, 1, 0, 1};
-  sc_p = ndc_to_screen(p_ndc, 800, 600);
-  std::cout << "ndc: ";
-  p_ndc.print();
-  std::cout << "sc: {" << sc_p.x << ", " << sc_p.y << ", " << sc_p.z << "}\n";
-
-  p_ndc = Vec4{-1, -1, 0, 1};
-  sc_p = ndc_to_screen(p_ndc, 800, 600);
-  std::cout << "ndc: ";
-  p_ndc.print();
-  std::cout << "sc: {" << sc_p.x << ", " << sc_p.y << ", " << sc_p.z << "}\n";
-
-  p_ndc = Vec4{1, -1, 0, 1};
-  sc_p = ndc_to_screen(p_ndc, 800, 600);
-  std::cout << "ndc: ";
-  p_ndc.print();
-  std::cout << "sc: {" << sc_p.x << ", " << sc_p.y << ", " << sc_p.z << "}\n";
-
-  p_ndc = Vec4{0, 0, 0.5, 1};
-  sc_p = ndc_to_screen(p_ndc, 800, 600);
-  std::cout << "ndc: ";
-  p_ndc.print();
-  std::cout << "sc: {" << sc_p.x << ", " << sc_p.y << ", " << sc_p.z << "}\n";
-
-  */
+  } 
 
   return 0;
 }
