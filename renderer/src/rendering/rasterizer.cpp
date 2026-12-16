@@ -25,7 +25,15 @@ void Rasterizer::draw_triangle(const TriangleScreen& triangle) {
   for (int i = bbox.min_y; i <= bbox.max_y; ++i) {
     for (int j = bbox.min_x; j <= bbox.max_x; ++j) {
       if (is_inside_triangle(bcoords)) {
-        framebuffer_.set_pixel(j, i, Color{interpolate_color(bcoords, a, b, c)});
+        float depth = interpolate_depth(bcoords, triangle.a, triangle.b, triangle.c);
+
+        if (depth < depth_buffer_.get_depth(j, i)) {
+          depth_buffer_.set_depth(j, i, depth);
+          
+          Color color = interpolate_color(bcoords, a, b, c);
+          framebuffer_.set_pixel(j, i, color);
+        }
+        
       }
     
       // traversing x  
@@ -146,3 +154,14 @@ Color Rasterizer::interpolate_color(
   };
 }
 
+float Rasterizer::interpolate_depth(
+  BarycentricCoords bcoords,
+  const VertexScreen& a,
+  const VertexScreen& b,
+  const VertexScreen& c
+){
+  return (
+    bcoords.alpha * a.position.z +
+    bcoords.beta * b.position.z +
+    bcoords.gamma * c.position.z);
+}

@@ -3,14 +3,10 @@
 #ifndef RASTERIZER_H
 #define RASTERIZER_H
 
-#include <cstdint>
-#include <algorithm>
-#include <cmath>
 #include "../primitives/color.h"
 #include "../geometry/geometry.h"
-#include "../math/all_math.h"
 #include "framebuffer.h"
-#include "graphics_pipeline.h"
+#include "depth_buffer.h"
 
 struct BoundingBox {
   int min_x;
@@ -44,9 +40,12 @@ struct BarycentricCoords {
 struct Rasterizer {
 private:
   FrameBuffer& framebuffer_;
+  DepthBuffer& depth_buffer_;
 
 public:
-  Rasterizer(FrameBuffer& framebuffer) : framebuffer_(framebuffer) {}
+  Rasterizer(FrameBuffer& framebuffer, DepthBuffer& depth_buffer) 
+    : framebuffer_(framebuffer),
+      depth_buffer_(depth_buffer) {}
 
   void draw_triangle(const TriangleScreen& triangle);
 
@@ -79,6 +78,11 @@ private:
     const Vertex2D& a, 
     const Vertex2D& b, 
     const Vertex2D& c);
+  float interpolate_depth(
+    BarycentricCoords bcoords,
+    const VertexScreen& a,
+    const VertexScreen& b,
+    const VertexScreen& c);
 };
 
 #endif
