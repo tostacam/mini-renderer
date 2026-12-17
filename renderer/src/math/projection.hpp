@@ -1,9 +1,9 @@
 #pragma once
 
-#ifndef PROJECTION_H
-#define PROJECTION_H
+#ifndef PROJECTION_HPP
+#define PROJECTION_HPP
 
-#include "all_math.h"
+#include "all_math.hpp"
 
 Mat4 perspective_projection(
   float fov, 

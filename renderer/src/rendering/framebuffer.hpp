@@ -1,11 +1,11 @@
 #pragma once
 
-#ifndef FRAMEBUFFER_H
-#define FRAMEBUFFER_H
+#ifndef FRAMEBUFFER_HPP
+#define FRAMEBUFFER_HPP
 
 #include <vector>
 #include <algorithm>
-#include "../primitives/color.h"
+#include "../primitives/color.hpp"
 
 #define DEFAULT_HEIGHT  600
 #define DEFAULT_WIDTH   800

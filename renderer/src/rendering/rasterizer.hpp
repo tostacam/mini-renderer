@@ -1,12 +1,12 @@
 #pragma once
 
-#ifndef RASTERIZER_H
-#define RASTERIZER_H
+#ifndef RASTERIZER_HPP
+#define RASTERIZER_HPP
 
-#include "../primitives/color.h"
-#include "../geometry/geometry.h"
-#include "framebuffer.h"
-#include "depth_buffer.h"
+#include "../primitives/color.hpp"
+#include "../geometry/geometry.hpp"
+#include "framebuffer.hpp"
+#include "depth_buffer.hpp"
 
 struct BoundingBox {
   int min_x;

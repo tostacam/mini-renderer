@@ -1,4 +1,4 @@
-#include "mat4.h"
+#include "mat4.hpp"
 
 float& Mat4::operator()(int row, int col) {
   return m_[row * 4 + col];

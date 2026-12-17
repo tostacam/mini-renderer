@@ -1,4 +1,4 @@
-#include "graphics_pipeline.h"  
+#include "graphics_pipeline.hpp"
 
 TriangleScreen GraphicsPipeline::graphics_pipeline(
   const Mat4& model_matrix,

@@ -1,4 +1,4 @@
-#include "vec3.h"
+#include "vec3.hpp"
 
 Vec3 Vec3::operator+(const Vec3& other) const {
   return {

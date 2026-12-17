@@ -1,9 +1,9 @@
-#ifndef CAMERA_H
-#define CAMERA_H
+#ifndef CAMERA_HPP
+#define CAMERA_HPP
 
-#include "../math/vec3.h"
-#include "../math/vec4.h"
-#include "../math/mat4.h"
+#include "../math/vec3.hpp"
+#include "../math/vec4.hpp"
+#include "../math/mat4.hpp"
 
 struct Camera {
 public:

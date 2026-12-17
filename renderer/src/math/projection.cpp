@@ -1,4 +1,4 @@
-#include "projection.h"
+#include "projection.hpp"
 
 Mat4 perspective_projection(float fov, float aspect, float near, float far) {
   // PI = std::acos(-1) 

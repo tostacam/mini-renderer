@@ -1,4 +1,4 @@
-#include "vec4.h"
+#include "vec4.hpp"
 
 Vec4 Vec4::operator+(const Vec4& other) const {
   return {

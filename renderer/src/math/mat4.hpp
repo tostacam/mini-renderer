@@ -1,13 +1,13 @@
 #pragma once
 
-#ifndef MAT4_H
-#define MAT4_H
+#ifndef MAT4_HPP
+#define MAT4_HPP
 
 #include <iostream>
 #include <algorithm>
 #include <cmath>
-#include "vec3.h"
-#include "vec4.h"
+#include "vec3.hpp"
+#include "vec4.hpp"
 
 struct Mat4 {
 public:

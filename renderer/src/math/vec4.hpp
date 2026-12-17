@@ -1,12 +1,12 @@
 #pragma once
 
-#ifndef VEC4_H
-#define VEC4_H
+#ifndef VEC4_HPP
+#define VEC4_HPP
 
 #include <iostream>
 #include <algorithm>
 #include <cmath>
-#include "vec3.h"
+#include "vec3.hpp"
 
 struct Vec4 {
   float x, y, z, w;

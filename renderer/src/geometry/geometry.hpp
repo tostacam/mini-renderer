@@ -1,7 +1,7 @@
-#ifndef GEOMETRY_H
-#define GEOMETRY_H
+#ifndef GEOMETRY_HPP
+#define GEOMETRY_HPP
 
-#include "../math/all_math.h"
+#include "../math/all_math.hpp"
 
 // geometry
 struct Point {

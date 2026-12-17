@@ -1,9 +1,9 @@
-#ifndef PPM_WRITER_H
-#define PPM_WRITER_H
+#ifndef PPM_WRITER_HPP
+#define PPM_WRITER_HPP
 
 #include <fstream>
 #include <iostream>
-#include "../rendering/all_rendering.h"
+#include "../rendering/all_rendering.hpp"
 
 class PPMWriter {
 public:

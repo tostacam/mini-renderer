@@ -1,7 +1,7 @@
 #pragma once
 
-#ifndef DEPTH_BUFFER_H
-#define DEPTH_BUFFER_H
+#ifndef DEPTH_BUFFER_HPP
+#define DEPTH_BUFFER_HPP
 
 #include <vector>
 

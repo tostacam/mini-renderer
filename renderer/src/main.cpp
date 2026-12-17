@@ -4,11 +4,11 @@
 #include <iomanip>
 #include <sstream>
 
-#include "primitives/color.h"
-#include "math/all_math.h"
-#include "scene/all_scene.h"
-#include "rendering/all_rendering.h"
-#include "io/ppm_writer.h"
+#include "primitives/color.hpp"
+#include "math/all_math.hpp"
+#include "scene/all_scene.hpp"
+#include "rendering/all_rendering.hpp"
+#include "io/ppm_writer.hpp"
 
 int main() {
 

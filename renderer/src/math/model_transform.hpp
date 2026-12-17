@@ -1,7 +1,7 @@
-#ifndef MODEL_TRANSFORM_H
-#define MODEL_TRANSFORM_H
+#ifndef MODEL_TRANSFORM_HPP
+#define MODEL_TRANSFORM_HPP
 
-#include "../math/all_math.h"
+#include "../math/all_math.hpp"
 
 struct ModelTransform {
 public:

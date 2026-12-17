@@ -1,7 +1,7 @@
-#ifndef ANIMATOR_H
-#define ANIMATOR_H
+#ifndef ANIMATOR_HPP
+#define ANIMATOR_HPP
 
-#include "../math/all_math.h"
+#include "../math/all_math.hpp"
 
 class Animator {
 private:

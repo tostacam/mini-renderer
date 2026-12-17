@@ -1,4 +1,4 @@
-#include "rasterizer.h"
+#include "rasterizer.hpp"
 
 void Rasterizer::draw_triangle(const TriangleScreen& triangle) {
   const Vertex2D& a = {{triangle.a.position.x, triangle.a.position.y}, triangle.a.color};

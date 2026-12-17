@@ -1,12 +1,12 @@
 #pragma once
 
-#ifndef GRAPHICS_PIPELINE_H
-#define GRAPHICS_PIPELINE_H
+#ifndef GRAPHICS_PIPELINE_HPP
+#define GRAPHICS_PIPELINE_HPP
 
-#include "rasterizer.h"
-#include "../geometry/geometry.h"
-#include "../math/all_math.h"
-#include "../scene/all_scene.h"
+#include "rasterizer.hpp"
+#include "../geometry/geometry.hpp"
+#include "../math/all_math.hpp"
+#include "../scene/all_scene.hpp"
 
 struct GraphicsPipeline {
 private:
