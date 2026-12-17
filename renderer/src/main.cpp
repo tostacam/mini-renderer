@@ -1,11 +1,17 @@
+#include <chrono>
+#include <thread>
 #include <iostream>
+#include <iomanip>
+#include <sstream>
+
 #include "primitives/color.h"
 #include "math/all_math.h"
-#include "scene/camera.h"
+#include "scene/all_scene.h"
 #include "rendering/all_rendering.h"
 #include "io/ppm_writer.h"
 
 int main() {
+
   // Screen Size
   int screen_width = 800;
   int screen_height = 600;
@@ -54,8 +60,8 @@ int main() {
 
   // camera
   Camera camera{
-    {0, 5, 5},
-    {0, -0.707, -0.707},
+    {4, 4, 4},
+    {-1, -1, -1},
     {0, 1, 0}
   };
 
@@ -65,6 +71,20 @@ int main() {
   float near = 1.0f;
   float far = 10;
 
+  // model transform
+  ModelTransform cube_transform{
+    {0, 0, 0},
+    {0, 0, 0},
+    {1, 1, 1}
+  };
+
+  // animation: y rotation
+  Animator cube_animator{
+    {0, 0, 0},
+    {0, 1.0f, 0},
+    {0, 0, 0}
+  };
+
   // graphics pipeline
   GraphicsPipeline graphics_pipeline{
     camera.view_matrix(),
@@ -73,17 +93,53 @@ int main() {
     screen_height
   }; 
 
-  // draw triangles
-  TriangleScreen screen_triangle;
-  for (auto model_triangle : cube) {
-    screen_triangle = graphics_pipeline.graphics_pipeline(model_triangle);
-    rasterizer.draw_triangle(screen_triangle);
-  }
+  // timing
+  using clock = std::chrono::steady_clock;
+  auto prev_time = clock::now();
+  int frame_count = 30;
 
-  // image output
-  if (!PPMWriter::write(framebuffer, "test.ppm")) {
-    return 1;
-  } 
+  for (int i = 0; i < frame_count; ++i) {
+    auto curr_time = clock::now();
+    float delta_time = 
+      std::chrono::duration<float>(
+        curr_time - prev_time
+      ).count();
+
+    prev_time = curr_time;
+
+    // update animation
+    cube_animator.update(cube_transform, delta_time);
+
+    // current model matrix
+    Mat4 model = cube_transform.model_matrix();
+
+    // clear frame/depth buffers
+    framebuffer.clear();
+    depth_buffer.clear();
+
+    // render cube
+    for (const auto& triangle : cube) {
+      TriangleScreen screen_triangle = 
+        graphics_pipeline.graphics_pipeline(model, triangle);
+      rasterizer.draw_triangle(screen_triangle);
+    }
+    
+    // filename
+    std::ostringstream filename;
+    filename << "frames/frame_" 
+      << std::setfill('0') << std::setw(3) << i
+      <<".ppm";
+
+    if(!PPMWriter::write(framebuffer, filename.str())) {
+      std::cerr << "file write error" << filename.str() << "\n";
+      return 1;
+    }
+
+    // limit to ~30fps
+    std::this_thread::sleep_for(
+      std::chrono::milliseconds(32)
+    );
+  }
 
   return 0;
 }
