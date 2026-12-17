@@ -5,5 +5,6 @@
 #include "vec4.h"
 #include "mat4.h"
 #include "projection.h"
+#include "model_transform.h"
 
 #endif
