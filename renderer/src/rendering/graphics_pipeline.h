@@ -5,7 +5,8 @@
 
 #include "rasterizer.h"
 #include "../geometry/geometry.h"
-#include "../math/mat4.h"
+#include "../math/all_math.h"
+#include "../scene/all_scene.h"
 
 struct GraphicsPipeline {
 private:
@@ -25,14 +26,20 @@ public:
       width_(width),
       height_(height) {}
 
-  TriangleScreen graphics_pipeline(const Triangle3D& triangle);
+  TriangleScreen graphics_pipeline(
+    const Mat4& model_matrix, 
+    const Triangle3D& triangle);
 
 private:
   // matrix transforms
-  VertexClip matrix_transform(const Vertex3D& vertex);
+  VertexClip matrix_transform(
+    const Mat4& model_matrix,
+    const Vertex3D& vertex);
 
   // clip, ndc, screen
-  TriangleClip clip_space(const Triangle3D& triangle);
+  TriangleClip clip_space(
+    const Mat4& model_matrix,
+    const Triangle3D& triangle);
   TriangleClip perspective_divide(const TriangleClip& triangle_clip);
   Vec4 ndc(Vec4 p_clip);
   ScreenPoint screen_space(const Vec4& ndc);

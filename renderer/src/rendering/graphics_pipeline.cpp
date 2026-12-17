@@ -1,9 +1,12 @@
 #include "graphics_pipeline.h"  
 
-TriangleScreen GraphicsPipeline::graphics_pipeline(const Triangle3D& triangle) {
+TriangleScreen GraphicsPipeline::graphics_pipeline(
+  const Mat4& model_matrix,
+  const Triangle3D& triangle
+){
   TriangleClip t_clip, t_ndc;
   
-  t_clip = clip_space(triangle);
+  t_clip = clip_space(model_matrix, triangle);
   t_ndc  = perspective_divide(t_clip);
   
   return {
@@ -13,18 +16,24 @@ TriangleScreen GraphicsPipeline::graphics_pipeline(const Triangle3D& triangle) {
   };
 }
 
-VertexClip GraphicsPipeline::matrix_transform(const Vertex3D& vertex) {
+VertexClip GraphicsPipeline::matrix_transform(
+  const Mat4& model_matrix, 
+  const Vertex3D& vertex
+){
   return {
-    Vec4{projection_matrix_ * view_matrix_ * Vec4{vertex.position, 1.0f}}, 
+    Vec4{projection_matrix_ * view_matrix_ * model_matrix * Vec4{vertex.position, 1.0f}}, 
     vertex.color
   };
 }
 
-TriangleClip GraphicsPipeline::clip_space(const Triangle3D& triangle) {
+TriangleClip GraphicsPipeline::clip_space(
+  const Mat4& model_matrix,
+  const Triangle3D& triangle
+){
    return {
-     matrix_transform(triangle.a),
-     matrix_transform(triangle.b),
-     matrix_transform(triangle.c)
+     matrix_transform(model_matrix, triangle.a),
+     matrix_transform(model_matrix, triangle.b),
+     matrix_transform(model_matrix, triangle.c)
    };
 }
 
