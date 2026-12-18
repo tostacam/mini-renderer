@@ -1,7 +1,30 @@
-#define NS_PRIVATE_IMPLEMENTATION
-#define CA_PRIVATE_IMPLEMENTATION
-#define MTL_PRIVATE_IMPLEMENTATION
+#ifndef METAL_CONTEXT_H
+#define METAL_CONTEXT_H
 
-#include <Foundation/Foundation.hpp>
-#include <Metal/Metal.hpp>
-#include <QuartzCore/QuartzCore.hpp>
+namespace MTL {
+  class Device;
+  class CommandQueue;
+}
+
+class MetalContext {
+public:
+  MetalContext() = default;
+  ~MetalContext();
+
+  MetalContext(const MetalContext&) = delete;
+  MetalContext& operator=(const MetalContext&) = delete;
+
+  bool initialize();
+  void shutdown();
+
+  bool is_initialized() const;
+
+  MTL::Device* device() const;
+  MTL::CommandQueue* command_queue() const;
+
+private:
+  MTL::Device* device_ = nullptr;
+  MTL::CommandQueue* command_queue_ = nullptr;
+};
+
+#endif
