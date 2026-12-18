@@ -1,0 +1,3 @@
+[submodule "renderer/external/metal-cpp"]
+	path = renderer/external/metal-cpp
+	url = https://github.com/apple/metal-cpp.git
